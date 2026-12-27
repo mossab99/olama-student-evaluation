@@ -80,7 +80,7 @@ class Olama_Student_Evaluation_Admin extends Olama_School_Admin {
                 'olama-student-files',
                 OLAMA_STUDENT_EVALUATION_URL . 'assets/css/student-files.css',
                 array(),
-                OLAMA_STUDENT_EVALUATION_VERSION
+                filemtime(OLAMA_STUDENT_EVALUATION_PATH . 'assets/css/student-files.css')
             );
             wp_enqueue_script(
                 'olama-student-files',

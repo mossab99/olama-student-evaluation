@@ -212,10 +212,10 @@ function student_files_page_tests() {
     student_files_page_check(Olama_Student_Evaluation_Student_Files::$report_calls === array(array(7, 71, 26)), 'Valid filters pass grade, section and active year to the report API.');
     student_files_page_check(Olama_School_Section::$calls === array(array(7, 26)), 'Section choices are scoped to grade and active academic year.');
     student_files_page_contains('dir="ltr"', $html, 'English report uses left-to-right layout.');
-    foreach (array('Student ID', 'Student Name', 'National ID', 'Place of Birth', 'Date of Birth', 'Father Mobile', 'Mother Mobile', 'Family Address', 'Current Grade / Section', 'Previous Grades / Sections', 'Siblings in School') as $heading) {
-        student_files_page_contains('<th scope="col">' . $heading . '</th>', $html, 'Report includes the column ' . $heading);
+    foreach (array('Student Name', 'Birth details', 'Parent contacts', 'Family Address', 'Enrollment history', 'Siblings in School') as $heading) {
+        student_files_page_contains('<th scope="col">' . $heading . '</th>', $html, 'Report includes the group ' . $heading);
     }
-    student_files_page_check(substr_count($html, '<th scope="col">') === 11, 'Report includes the family address as the eleventh column.');
+    student_files_page_check(substr_count($html, '<th scope="col">') === 6, 'Six grouped columns.');
     foreach (array('S-0007', '0001234567', '03/02/2014', '2026-2027', '2025-2026', '2024-2025') as $value) {
         student_files_page_contains($value, $html, 'Report renders expected student/date/year value ' . $value);
     }
@@ -237,6 +237,11 @@ function student_files_page_tests() {
 
     student_files_page_fixture();
     $student = Olama_Student_Evaluation_Student_Files::$report[0];
+    $student->student_uid = 'ORA-STU-769-1';
+    $html = student_files_page_capture(array('Olama_Student_Evaluation_Student_Files_Page', 'render'));
+    student_files_page_contains('>769-1</bdi>', $html, 'Short student number.');
+    student_files_page_absent('ORA-STU-', $html, 'Hide the student prefix.');
+    student_files_page_check($student->student_uid === 'ORA-STU-769-1', 'Keep the original UID.');
     foreach (array('national_id', 'birth_place', 'father_mobile', 'mother_mobile', 'family_address') as $field) { $student->$field = ''; }
     $student->history = array();
     $student->siblings = array();
@@ -244,7 +249,7 @@ function student_files_page_tests() {
         $student->birth_date = $date;
         $html = student_files_page_capture(array('Olama_Student_Evaluation_Student_Files_Page', 'render'));
         student_files_page_check(substr_count($html, 'Not recorded') >= 6, 'Missing fields and invalid birth dates have explicit placeholders.');
-        student_files_page_contains('<td class="student-files-address">Not recorded</td>', $html, 'Missing family address has an explicit placeholder.');
+        student_files_page_contains('</small>Not recorded</td>', $html, 'Missing family address has an explicit placeholder.');
         student_files_page_contains('No previous enrollment recorded.', $html, 'Missing history has an explicit placeholder.');
         student_files_page_contains('None recorded', $html, 'Missing sibling names have an explicit placeholder.');
         student_files_page_absent('03/02/2014', $html, 'Malformed birth dates cannot display an invented valid date.');

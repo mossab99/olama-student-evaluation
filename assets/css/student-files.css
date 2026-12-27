@@ -12,18 +12,52 @@
 .olama-student-files .student-files-toolbar p { margin: 0; color: #50575e; }
 .olama-student-files .student-files-print { white-space: nowrap; }
 .olama-student-files .student-files-print .dashicons { vertical-align: middle; font-size: 17px; }
-.olama-student-files .student-files-table-scroll { overflow-x: auto; }
-.olama-student-files .student-files-table { border: 0; min-width: 1660px; table-layout: auto; }
-.olama-student-files .student-files-table th { background: #f0f6fc; font-weight: 600; white-space: nowrap; padding: 12px; }
-.olama-student-files .student-files-table td { padding: 12px; vertical-align: top; }
-.olama-student-files .student-files-table th,
-.olama-student-files .student-files-table td { text-align: start; }
-.olama-student-files .student-files-name { min-width: 170px; }
-.olama-student-files .student-files-address { min-width: 180px; max-width: 260px; white-space: pre-line; overflow-wrap: anywhere; }
-.olama-student-files .student-files-id { white-space: nowrap; }
+.olama-student-files .student-files-toolbar { flex-wrap: wrap; }
+.olama-student-files .student-files-grid { container-type: inline-size; }
+.olama-student-files .student-files-table {
+    width: 100%; table-layout: fixed; border-collapse: collapse; color: #162f48;
+    font-size: 13px; line-height: 1.65; font-variant-numeric: tabular-nums;
+}
+.olama-student-files .student-files-table :is(th,td) {
+    padding: 12px 10px; text-align: start; vertical-align: top; overflow-wrap: anywhere;
+    white-space: normal; border-block-end: 1px solid #dce5ef;
+}
+.olama-student-files .student-files-table th { background: #edf4fb; font-weight: 600; }
+.olama-student-files .student-files-table th:first-child { width: 19%; }
+.olama-student-files .student-files-table th:nth-child(2) { width: 13%; }
+.olama-student-files .student-files-table th:nth-child(4) { width: 18%; }
+.olama-student-files .student-files-table tbody tr:nth-child(even) { background: #f7f9fc; }
+.olama-student-files .student-files-table tbody tr:hover { background: #eef6ff; }
+.olama-student-files .student-files-name strong { display: block; font-size: 1.08em; margin-bottom: 4px; }
+.olama-student-files .student-files-id { color: #244aa1; background: #e7efff; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+.olama-student-files .student-files-table :is(small,.description,.student-files-year) { color: #52657a; font-size: .91em; }
+.olama-student-files .student-files-table small { margin-inline-end: 4px; }
+.olama-student-files .student-files-table td:nth-child(5) small { display: block; font-weight: 600; }
+.olama-student-files .student-files-table td:nth-child(5) div { margin-bottom: 5px; }
+.olama-student-files .student-files-year { margin-inline-start: 5px; }
+.olama-student-files .student-files-table .student-files-address { white-space: pre-line; }
 .olama-student-files .student-files-list { margin: 0; padding: 0; list-style: none; }
-.olama-student-files .student-files-list li + li { margin-top: 10px; }
-.olama-student-files .student-files-year { display: block; color: #646970; font-size: 12px; margin-top: 3px; }
+.olama-student-files .student-files-list li { margin: 0; }
+.olama-student-files .student-files-list li + li { margin-top: 4px; }
+.olama-student-files .student-files-mobile { display: none; }
+@media screen {
+    @container (max-width: 990px) {
+        .olama-student-files .student-files-table,
+        .olama-student-files .student-files-table tbody { display: block; }
+        .olama-student-files .student-files-table thead { display: none; }
+        .olama-student-files .student-files-table tr {
+            display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); padding: 12px;
+            border-top: 2px solid #dce5ef;
+        }
+        .olama-student-files .student-files-table td { padding: 7px; border: none; }
+        .olama-student-files .student-files-name { grid-column: 1/-1; background: #edf4fb; border-radius: 6px; }
+        .olama-student-files .student-files-name div { display: inline-block; margin-inline-end: 12px; max-width: 100%; }
+        .olama-student-files .student-files-table .student-files-mobile { display: block; font-weight: 600; }
+    }
+    @container (max-width: 480px) {
+        .olama-student-files .student-files-table tr { grid-template-columns: minmax(0,1fr); }
+    }
+}
 .olama-student-files .student-files-note,
 .olama-student-files .student-files-empty { margin: 0; padding: 16px 20px; }
 
@@ -37,13 +71,13 @@
     .olama-school-wrap, .olama-tab-content { margin: 0 !important; }
     .olama-student-files .student-files-report { border: 0; }
     .olama-student-files .student-files-toolbar { padding: 0 0 12px; }
-    .olama-student-files .student-files-table-scroll { overflow: visible; }
+    .olama-student-files .student-files-grid { container-type: normal; }
     .olama-student-files .student-files-table { width: 100%; min-width: 0; border-collapse: collapse; }
     .olama-student-files .student-files-table th,
-    .olama-student-files .student-files-table td { padding: 5px; font-size: 9px; border: 1px solid #c3c4c7; white-space: normal; overflow-wrap: anywhere; }
+    .olama-student-files .student-files-table td { padding: 5px; font-size: 10px; border: 1px solid #c3c4c7; white-space: normal; overflow-wrap: anywhere; }
     .olama-student-files .student-files-name,
     .olama-student-files .student-files-address { min-width: 0; }
-    .olama-student-files .student-files-year { font-size: 8px; }
+    .olama-student-files .student-files-year { font-size: 9px; }
     .olama-student-files .student-files-table thead { display: table-header-group; }
     .olama-student-files .student-files-table tr { break-inside: avoid; }
     .olama-student-files .student-files-note { padding: 10px 0 0; font-size: 10px; }
